@@ -44,4 +44,11 @@ func problem1(filePath string) {
 		sol *= val
 	}
 	fmt.Println(sol)
+
+	sol2 := 1
+	for _, val := range sortedKeys[len(sortedKeys)-3 : len(sortedKeys)] {
+		sol2 *= val
+	}
+	fmt.Println(sol2)
+
 }
