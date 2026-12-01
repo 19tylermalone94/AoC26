@@ -8,11 +8,12 @@ import (
 )
 
 func main() {
-	args := os.Args[1]
-	num, err := strconv.Atoi(args)
+	day := os.Args[1]
+	filePath := os.Args[2]
+	num, err := strconv.Atoi(day)
 	if err != nil {
 		fmt.Println("conversion error", err)
 		return
 	}
-	problems.RunProblem(num)
+	problems.RunProblem(num, filePath)
 }
