@@ -39,16 +39,16 @@ func problem1(filePath string) {
 		return cmp.Compare(hist[b], hist[a])
 	})
 
-	sol := 1
-	for _, val := range sortedKeys[0:3] {
-		sol *= val
-	}
-	fmt.Println(sol)
+	fmt.Println(product(sortedKeys[:3]))
+	fmt.Println(product(sortedKeys[len(sortedKeys)-3:]))
 
-	sol2 := 1
-	for _, val := range sortedKeys[len(sortedKeys)-3 : len(sortedKeys)] {
-		sol2 *= val
-	}
-	fmt.Println(sol2)
+}
 
+func product(nums []int) int {
+	p := 1
+	for _, val := range nums {
+		p *= val
+	}
+
+	return p
 }
