@@ -18,51 +18,31 @@ func problem3(filePath string) {
 		return
 	}
 
-	lines := strings.Split(string(data), "\n")
-	grid := make([][]string, len(lines))
-	for i := range grid {
-		grid[i] = []string(strings.Split(lines[i], ""))
+	trees := make(map[pt]bool)
+	for i, line := range strings.Split(string(data), "\n") {
+		for j, cell := range strings.Split(line, "") {
+			if cell == "#" {
+				trees[pt{i, j}] = true
+			}
+		}
 	}
 
-	count := 0
-
-	// for i := range grid {
-	// 	for j := range grid[i] {
-	// 		if grid[i][j] == "#" {
-	// 			for k := 2; k < min(len(grid), len(grid[i])); k++ {
-	// 				if i+k >= len(grid) || j+k >= len(grid[0]) {
-	// 					break
-	// 				}
-	// 				if grid[i+k][j] == "#" && grid[i][j+k] == "#" && grid[i+k][j+k] == "#" {
-	// 					count++
-	// 				}
-	// 			}
-	// 		}
-	// 	}
-	// }
-	for i := range grid {
-		for j := range grid[i] {
-			if grid[i][j] == "#" {
-				for k := 1; k < min(len(grid), len(grid[i])); k++ {
-					for r := -k; r < k; r++ {
-						tri := i + r
-						trj := j + k
-						bri := i + k + r
-						brj := j + k - r
-						bli := i + k
-						blj := j - r
-
-						if tri >= len(grid) || tri < 0 || trj >= len(grid[0]) || trj < 0 || bri >= len(grid) || bri < 0 || brj >= len(grid[0]) || brj < 0 || bli >= len(grid) || brj < 0 || blj >= len(grid[0]) || blj < 0 {
-							continue
-						}
-						if grid[tri][trj] == "#" && grid[bri][brj] == "#" && grid[bli][blj] == "#" {
-							count++
-						}
-					}
+	part1, part2 := 0, 0
+	for a := range trees {
+		for b := range trees {
+			di, dj := b.i-a.i, b.j-a.j
+			if di < 0 || dj <= 0 {
+				continue
+			}
+			ri, rj := dj, -di
+			if trees[pt{a.i + ri, a.j + rj}] && trees[pt{b.i + ri, b.j + rj}] {
+				part2++
+				if di == 0 {
+					part1++
 				}
 			}
 		}
 	}
-	fmt.Println(count)
+	fmt.Println(part1, part2)
 
 }
