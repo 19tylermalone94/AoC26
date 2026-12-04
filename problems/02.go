@@ -40,4 +40,23 @@ func problem2(filePath string) {
 
 	fmt.Println(total)
 
+	counts := make(map[rune]int)
+	for _, val := range input {
+		counts[val]++
+	}
+
+	total = 0
+	jump := 6
+
+	for _, color := range []rune{'r', 'v', 'b', 'g', 'y', 'o'} {
+		for counts[color] != 0 {
+			total += jump
+			counts[color]--
+			jump = 6
+		}
+		jump--
+	}
+
+	fmt.Println(total)
+
 }
