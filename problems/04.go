@@ -17,13 +17,15 @@ func problem4(filePath string) {
 		fmt.Println("Failed to read file", err)
 	}
 
-	total := 0
+	part1 := 0
 
 	for _, input := range strings.Split(string(data), "\n") {
-		total += shortestPatternLength(strings.Split(input, ""))
+		part1 += shortestPatternLength(strings.Split(input, ""))
 	}
 
-	fmt.Println(total)
+	part2 := shortestPatternLength(strings.Split(strings.Join(strings.Split(string(data), "\n"), ""), ""))
+
+	fmt.Println(part1, part2)
 
 }
 
